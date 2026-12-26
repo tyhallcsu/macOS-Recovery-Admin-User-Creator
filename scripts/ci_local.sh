@@ -3,8 +3,11 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-echo "==> bash -n create_adminuser.sh check_adminuser.sh"
-bash -n create_adminuser.sh check_adminuser.sh
+# `bash -n a b` parses only `a` (b becomes $1), so check each file separately.
+for f in create_adminuser.sh check_adminuser.sh; do
+  echo "==> bash -n $f"
+  bash -n "$f"
+done
 
 echo "==> python3 -m unittest discover -s tests -v"
 python3 -m unittest discover -s tests -v
