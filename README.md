@@ -60,3 +60,5 @@ Run from an interactive Recovery Terminal. Piped input is refused, and an existi
 ## Offline checks
 
 Run `bash -n create_adminuser.sh check_adminuser.sh` and `python3 -m unittest discover -s tests -v`. All account and filesystem mutation commands are mocked in tests.
+
+Run all checks: bash scripts/ci_local.sh
